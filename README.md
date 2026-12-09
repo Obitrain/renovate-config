@@ -11,7 +11,8 @@ Plain JSON, no comments — Renovate fetches remote presets as `<name>.json` onl
   bundler: native platform upgrades stay manual.
 - **Vulnerabilities**: [OSV](https://osv.dev) alerts on top of the platform's own; fix PRs skip the release-age
   buffer, open immediately and get the `security` label.
-- **CI** (Actions / GitLab CI) non-major bumps: one grouped PR. **Non-npm majors**: Dependency Dashboard approval, `major-bump`.
+- **CI** (Actions / GitLab CI) non-major bumps: one grouped PR. **Non-npm majors**: own PR, never automerged, `major-bump`; pin `<next major` in uv/pip ranges, or the
+  grouped lock refresh (`uv lock --upgrade-package`) pulls the major in with the non-major PR.
 - **Docker images** pinned as `tag@sha256:…` (tags are mutable): one `pin digests` PR per repo, then digest-only bumps automerge on green CI after the release-age buffer.
 - No `schedule`: the runner's nightly pipeline schedule is the only time gate, so runner-side
   timing changes never need a preset change.
@@ -19,7 +20,6 @@ Plain JSON, no comments — Renovate fetches remote presets as `<name>.json` onl
   proposals fail `yarn install`; also a supply-chain buffer.
 - **Expo SDK patches**: keep the 3-day buffer, automerged on green CI.
 - **Own packages** (`@obitrain/*`, `react-native-zstd`): 1 day (yarn's quarantine floor) — trusted, no buffer needed.
-- **Node majors**: PR opened without Dashboard approval, so repos follow the latest LTS (Renovate's `node` versioning only offers LTS lines).
 - `rangeStrategy: bump` (move the `^range`, keep the caret), 5 concurrent PRs, `dependencies` label.
 - `rebaseWhen: behind-base-branch`: every PR re-runs CI on the latest main, so a fix landing on main
   (e.g. an Expo SDK patch) turns the other PRs green without manual rebases.
@@ -45,7 +45,7 @@ Rules, in order:
 - **nitro** (`nitrogen` + `react-native-nitro-modules`): one PR together, manual — generated code must
   match the runtime, and 0.x minors are breaking. Inert in repos without these deps.
 - **RN core** (`react-native`, `@react-native/*`, cli): fully ignored — platform upgrades are manual (rn-upgrade).
-- **majors**: created only when approved on the Dependency Dashboard (except Node, see base), never automerged, labeled `major-bump`.
+- **majors**: created only when approved on the Dependency Dashboard (except Node), never automerged, labeled `major-bump`.
 
 Repos with diverging policy ([obi-chart](https://github.com/Obitrain/obi-chart): weekly cadence, Expo-bundled natives,
 align-deps ownership where RN-core majors must still surface) extend only the

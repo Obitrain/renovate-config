@@ -53,7 +53,6 @@
     {
       "matchManagers": ["!npm"],
       "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": true,
       "addLabels": ["major-bump"]
     },
     {
@@ -64,11 +63,6 @@
     {
       "matchPackageNames": ["@obitrain/*", "react-native-zstd"],
       "minimumReleaseAge": "1 day"
-    },
-    {
-      "matchDepNames": ["node"],
-      "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": false
     }
   ]
 }
